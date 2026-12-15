@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV - นายภูวนัย คุ่ยจาด (ภู) | Web UI/UX Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-sidebar: #0f172a;
+      --bg-chip: #eff6ff;
+      --bg-project: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-sidebar: #f8fafc;
+      --text-sidebar-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-soft: #60a5fa;
+      --border: #e2e8f0;
+      --shadow: 0 20px 45px rgba(15, 23, 42, 0.10);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #020617;
+      --bg-card: #0f172a;
+      --bg-sidebar: #1e293b;
+      --bg-chip: rgba(59, 130, 246, 0.16);
+      --bg-project: #1e293b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-sidebar: #f8fafc;
+      --text-sidebar-muted: #cbd5e1;
+      --accent: #60a5fa;
+      --accent-soft: #93c5fd;
+      --border: #334155;
+      --shadow: 0 24px 55px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Thai', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      padding: 28px 16px 48px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* แถบเครื่องมือด้านบน */
+    .toolbar {
+      max-width: 980px;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    /* โครงสร้างหลักของ CV */
+    .cv-container {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border-radius: 20px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    /* คอลัมน์ซ้าย (Sidebar) */
+    .sidebar {
+      background: var(--bg-sidebar);
+      color: var(--text-sidebar);
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .profile-box {
+      text-align: center;
+    }
+
+    .avatar-wrapper {
+      width: 152px;
+      height: 152px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.35);
+      position: relative;
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #1e293b;
+    }
+
+    .avatar-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #1e293b;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #60a5fa;
+    }
+
+    .profile-name {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .profile-nickname {
+      font-size: 0.95rem;
+      color: var(--accent-soft);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .profile-role {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: rgba(59, 130, 246, 0.18);
+      color: #bfdbfe;
+      border: 1px solid rgba(96, 165, 250, 0.35);
+    }
+
+    .side-section-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-soft);
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+      font-weight: 600;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .info-list li {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .info-label {
+      font-size: 0.76rem;
+      color: var(--text-sidebar-muted);
+    }
+
+    .skill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .side-chip {
+      font-size: 0.8rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* คอลัมน์ขวา (Main Content) */
+    .main {
+      padding: 40px 38px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 6px;
+      height: 22px;
+      border-radius: 4px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .summary-text {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      text-align: justify;
+    }
+
+    .card-item {
+      background: var(--bg-project);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card-item + .card-item {
+      margin-top: 14px;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .item-title {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .item-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-chip);
+      color: var(--accent);
+    }
+
+    .item-subtitle {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .bullet-list {
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tech-tag {
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg-chip);
+      color: var(--accent);
+    }
+
+    /* Responsive สำหรับมือถือ/แท็บเล็ต */
+    @media (max-width: 780px) {
+      .cv-container {
+        grid-template-columns: 1fr;
+      }
+      .main {
+        padding: 28px 22px;
+      }
+    }
+
+    /* การตั้งค่าสำหรับการพิมพ์เป็น PDF */
+    @media print {
+      body {
+        padding: 0;
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .toolbar {
+        display: none;
+      }
+      .cv-container {
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- แถบปุ่มสลับ Dark Mode และบันทึกเป็น PDF -->
+  <div class="toolbar">
+    <button class="btn" id="themeToggle" type="button" aria-label="สลับโหมดสี">
+      <span id="themeIcon">🌙</span>
+      <span id="themeText">เปิด Dark Mode</span>
+    </button>
+    <button class="btn btn-primary" type="button" onclick="window.print()">
+      🖨️ บันทึกเป็น PDF
+    </button>
+  </div>
+
+  <!-- ตัวเอกสาร CV -->
+  <main class="cv-container">
+
+    <!-- แถบด้านซ้าย -->
+    <aside class="sidebar">
+      <div class="profile-box">
+        <div class="avatar-wrapper">
+          <img
+            src="957929469_1505577051539736_2694375300690268251_n.jpg"
+            alt="รูปโปรไฟล์ นายภูวนัย คุ่ยจาด"
+            class="avatar-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="avatar-fallback">PK</div>
+        </div>
+        <h1 class="profile-name">นายภูวนัย คุ่ยจาด</h1>
+        <p class="profile-nickname">Phuwanai Khuichat (ภู)</p>
+        <span class="profile-role">Web UI/UX Designer &amp; Frontend</span>
+      </div>
+
+      <section>
+        <h2 class="side-section-title">ข้อมูลส่วนตัว</h2>
+        <ul class="info-list">
+          <li>
+            <span class="info-label">ชื่อเล่น</span>
+            <span>ภู (Phu)</span>
+          </li>
+          <li>
+            <span class="info-label">วัน/เดือน/ปีเกิด</span>
+            <span>4 มกราคม 2549 (อายุ 20 ปี)</span>
+          </li>
+          <li>
+            <span class="info-label">สถานะปัจจุบัน</span>
+            <span>นักศึกษาชั้นปีที่ 3 (พร้อมฝึกงาน/สมัครงาน)</span>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="side-section-title">ช่องทางติดต่อ</h2>
+        <ul class="info-list">
+          <li>
+            <span class="info-label">อีเมล</span>
+            <span>[กรอกอีเมลของคุณ]@email.com</span>
+          </li>
+          <li>
+            <span class="info-label">เบอร์โทรศัพท์</span>
+            <span>[กรอกเบอร์โทรศัพท์]</span>
+          </li>
+          <li>
+            <span class="info-label">GitHub / Portfolio</span>
+            <span>github.com/[username]</span>
+          </li>
+          <li>
+            <span class="info-label">ที่อยู่</span>
+            <span>ปทุมธานี, ประเทศไทย</span>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="side-section-title">ทักษะด้านเทคนิค</h2>
+        <div class="skill-group">
+          <span class="side-chip">Web UI/UX Design</span>
+          <span class="side-chip">Responsive Design</span>
+          <span class="side-chip">Dark/Light Theme</span>
+          <span class="side-chip">HTML5</span>
+          <span class="side-chip">CSS3</span>
+          <span class="side-chip">JavaScript</span>
+          <span class="side-chip">Figma</span>
+          <span class="side-chip">Git &amp; GitHub</span>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="side-section-title">ภาษา</h2>
+        <ul class="info-list">
+          <li>
+            <span class="info-label">ภาษาไทย</span>
+            <span>เจ้าของภาษา (ดีมาก)</span>
+          </li>
+          <li>
+            <span class="info-label">ภาษาอังกฤษ</span>
+            <span>อ่านเอกสารทางเทคนิคและสื่อสารพื้นฐานได้</span>
+          </li>
+        </ul>
+      </section>
+    </aside>
+
+    <!-- เนื้อหาหลักด้านขวา -->
+    <section class="main">
+      <div>
+        <h2 class="section-title">เกี่ยวกับฉัน (Profile Summary)</h2>
+        <p class="summary-text">
+          นักศึกษาชั้นปีที่ 3 สาขาวิทยาการคอมพิวเตอร์ คณะวิทยาศาสตร์และเทคโนโลยี
+          มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี มีความสนใจและความถนัดด้านการออกแบบหน้าจอเว็บไซต์
+          (Web UI/UX Design) และการพัฒนา Frontend ที่ทันสมัย มุ่งเน้นการสร้างสรรค์ส่วนต่อประสานผู้ใช้ที่สวยงาม
+          ใช้งานง่าย รองรับทุกขนาดหน้าจอ (Responsive Design) รวมถึงการออกแบบระบบสีทั้งโหมดสว่างและโหมดมืด
+          (Dark Mode) มีประสบการณ์ออกแบบ Web Application ขายการ์ดจอคอมพิวเตอร์
+          และพร้อมเรียนรู้เทคโนโลยีใหม่ ๆ เพื่อร่วมพัฒนาผลิตภัณฑ์ดิจิทัลที่มีคุณภาพ
+        </p>
+      </div>
+
+      <div>
+        <h2 class="section-title">ประวัติการศึกษา (Education)</h2>
+        <div class="card-item">
+          <div class="item-header">
+            <h3 class="item-title">มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี (RMUTT)</h3>
+            <span class="item-badge">กำลังศึกษาอยู่ ชั้นปีที่ 3</span>
+          </div>
+          <p class="item-subtitle">คณะวิทยาศาสตร์และเทคโนโลยี | สาขาวิชาวิทยาการคอมพิวเตอร์</p>
+          <ul class="bullet-list">
+            <li>ศึกษาด้านการพัฒนาเว็บแอปพลิเคชัน การออกแบบส่วนต่อประสานผู้ใช้ (UI/UX) โครงสร้างข้อมูล และระบบฐานข้อมูล</li>
+            <li>มุ่งเน้นการนำความรู้ด้านวิทยาการคอมพิวเตอร์มาประยุกต์ใช้ร่วมกับการออกแบบหน้าจอเว็บที่ตอบโจทย์ผู้ใช้งานจริง</li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="section-title">ผลงานและประสบการณ์ (Featured Projects)</h2>
+
+        <div class="card-item">
+          <div class="item-header">
+            <h3 class="item-title">Web Application ขายการ์ดจอคอมพิวเตอร์ (GPU Store)</h3>
+            <span class="item-badge">Web UI/UX Design</span>
+          </div>
+          <p class="item-subtitle">E-Commerce Web Application สำหรับจำหน่ายการ์ดจอคอมพิวเตอร์</p>
+          <ul class="bullet-list">
+            <li>ออกแบบหน้าจอและขั้นตอนการใช้งาน (User Flow) ครอบคลุมหน้าแรก, หน้ารายการสินค้า, หน้าเปรียบเทียบสเปกการ์ดจอ และตะกร้าสินค้า</li>
+            <li>ออกแบบตัวกรองสินค้า (Filter) ตามรุ่น GPU, ขนาด VRAM, แบรนด์ และช่วงราคา เพื่อให้ผู้ซื้อค้นหาสินค้าได้สะดวกรวดเร็ว</li>
+            <li>วางธีมภาพลักษณ์แนว Tech/Gaming ที่ทันสมัย รองรับการใช้งานแบบ Responsive ทั้งบนคอมพิวเตอร์และมือถือ</li>
+          </ul>
+          <div class="tech-tags">
+            <span class="tech-tag">UI/UX Design</span>
+            <span class="tech-tag">E-Commerce</span>
+            <span class="tech-tag">Responsive Layout</span>
+            <span class="tech-tag">Prototyping</span>
+          </div>
+        </div>
+
+        <div class="card-item">
+          <div class="item-header">
+            <h3 class="item-title">Interactive Web CV พร้อมระบบ Dark Mode</h3>
+            <span class="item-badge">Frontend Development</span>
+          </div>
+          <p class="item-subtitle">เว็บไซต์เรซูเม่ส่วนตัวสำหรับสมัครงาน</p>
+          <ul class="bullet-list">
+            <li>ออกแบบและพัฒนาด้วย HTML5, CSS3 (CSS Variables, Grid/Flexbox) และ JavaScript</li>
+            <li>พัฒนาระบบสลับธีม Light Mode / Dark Mode พร้อมจดจำการตั้งค่าผู้ใช้ผ่าน LocalStorage และรองรับการพิมพ์เป็นไฟล์ PDF</li>
+          </ul>
+          <div class="tech-tags">
+            <span class="tech-tag">HTML5</span>
+            <span class="tech-tag">CSS3</span>
+            <span class="tech-tag">JavaScript</span>
+            <span class="tech-tag">Dark Mode</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="section-title">จุดแข็งในการทำงาน (Soft Skills)</h2>
+        <div class="tech-tags" style="margin-top: 0;">
+          <span class="tech-tag">ใส่ใจรายละเอียด (Attention to Detail)</span>
+          <span class="tech-tag">เรียนรู้เทคโนโลยีใหม่ได้เร็ว</span>
+          <span class="tech-tag">คิดวิเคราะห์และแก้ปัญหาเป็นระบบ</span>
+          <span class="tech-tag">ทำงานร่วมกับทีมได้ดี</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const htmlEl = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      localStorage.setItem('cv-theme', theme);
+      if (theme === 'dark') {
+        themeIcon.textContent = '☀️';
+        themeText.textContent = 'สลับเป็น Light Mode';
+      } else {
+        themeIcon.textContent = '🌙';
+        themeText.textContent = 'เปิด Dark Mode';
+      }
+    }
+
+    // โหลดธีมที่เคยบันทึกไว้ หรือใช้ตามการตั้งค่าระบบ
+    const savedTheme = localStorage.getItem('cv-theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+    toggleBtn.addEventListener('click', () => {
+      const current = htmlEl.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+  </script>
+</body>
+</html>
